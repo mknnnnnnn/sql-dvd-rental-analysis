@@ -24,7 +24,7 @@ cp .env.example .env
 docker compose up -d
 
 # Create database
-docker exec -i dvdrental psql -U postgres -d dvdrental -f /setup/database.sql
+docker exec dvdrental psql -U postgres -d dvdrental -f /setup/database.sql
 ```
 Connect to the database:
 ```bash
@@ -32,7 +32,7 @@ docker exec -it dvdrental psql -U postgres -d dvdrental
 ```
 Run a query file from the `queries` directory:
 ```bash
-docker exec -i dvdrental psql -U postgres -d dvdrental -f queries/example.sql
+docker exec dvdrental psql -U postgres -d dvdrental -f queries/example.sql
 ```
 
 Stop the database container:
