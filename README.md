@@ -26,17 +26,20 @@ docker compose up -d
 # Create database
 docker exec -i dvdrental psql -U postgres -d dvdrental -f /setup/database.sql
 ```
-
+Connect to the database:
+```bash
+docker exec -it dvdrental psql -U postgres -d dvdrental
+```
 Run a query file from the `queries` directory:
 ```bash
-docker exec -i dvdrental psql -U postgres -d dvdrental < queries/example.sql
+docker exec -i dvdrental psql -U postgres -d dvdrental -f queries/example.sql
 ```
 
 Stop the database container:
 ```bash
 docker compose down
 ```
-
+Replace example.sql with the actual query file name.
 ## Setup - Local PostgreSQL
 ```bash
 # Clone repository
