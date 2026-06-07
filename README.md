@@ -10,14 +10,14 @@ The analysis focuses on answering questions such as:
 - How are payments distributed across days of the week?
 - Other queries focus on customer behavior, rentals, payments, and retention.
 ## Data Model
-Schema diagram in assets/database-diagram.png
+Schema diagram in `assets/database-diagram.png`
 ## Setup - Docker Compose
 ```bash
 # Clone repository
 git clone https://github.com/mknnnnnnn/sql-dvd-rental-analysis.git
 cd sql-dvd-rental-analysis
 
-# Create '.env' file
+# Create .env file
 cp .env.example .env
 
 # Start PostgreSQL container
@@ -30,16 +30,17 @@ Connect to the database:
 ```bash
 docker exec -it dvdrental psql -U postgres -d dvdrental
 ```
+
 Run a query file from the `queries` directory:
 ```bash
-docker exec dvdrental psql -U postgres -d dvdrental -f queries/example.sql
+docker exec dvdrental psql -U postgres -d dvdrental -f /queries/example.sql
 ```
+Replace `example.sql` with the actual query file name.
 
 Stop the database container:
 ```bash
 docker compose down
 ```
-Replace example.sql with the actual query file name.
 ## Setup - Local PostgreSQL
 ```bash
 # Clone repository
@@ -52,7 +53,6 @@ createdb dvdrental
 # Load data
 psql -U postgres -d dvdrental -f setup/database.sql
 ```
-
 Connect to the database:
 ```bash
 psql -U postgres -d dvdrental
@@ -61,7 +61,7 @@ Run a query file from the `queries` directory:
 ```bash
 psql -U postgres -d dvdrental -f queries/example.sql
 ```
-Replace example.sql with the actual query file name.
+Replace `example.sql` with the actual query file name.
 ## Data Source
 PostgreSQL DVD Rental sample database.
 ## License
